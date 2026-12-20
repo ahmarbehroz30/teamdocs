@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #1B2433;
+  --ink-muted: #5B6678;
+  --line: #E2E6EC;
+  --accent: #0E6B73;
+  --accent-hover: #0A565D;
+  --accent-soft: #E1F0F1;
+  --warn: #A8641A;
+  --warn-soft: #FBF0E0;
+  --danger: #B4332E;
+  --danger-soft: #FBE9E8;
+  --success: #2F7D5B;
+  --success-soft: #E6F2EC;
+
+  --radius-control: 6px;
+  --radius-modal: 12px;
+  --radius-sheet: 3px;
+
+  --shadow-sheet: 0 1px 2px rgba(27, 36, 51, 0.04), 0 4px 16px rgba(27, 36, 51, 0.05);
+  --shadow-menu: 0 4px 12px rgba(27, 36, 51, 0.08), 0 1px 3px rgba(27, 36, 51, 0.05);
+  --shadow-modal: 0 16px 40px rgba(27, 36, 51, 0.14), 0 2px 8px rgba(27, 36, 51, 0.06);
+
+  --font-ui: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-doc: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-doc);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    outline-offset: 2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Document sheet typography (TipTap / ProseMirror) */
+.teamdocs-sheet {
+  background-color: var(--surface);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-sheet);
+  border: 1px solid var(--line);
+}
+
+.teamdocs-title-input {
+  font-family: var(--font-doc);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  transition: border-color 140ms ease, background-color 140ms ease;
+  resize: none;
+  overflow: hidden;
+  width: calc(100% + 16px);
+  padding: 6px 8px;
+  margin-left: -8px;
+}
+
+.teamdocs-title-input:hover:not(:disabled) {
+  border-color: var(--line);
+}
+
+.teamdocs-title-input:focus {
+  border-color: var(--accent);
+  outline: 2px solid rgba(14, 107, 115, 0.22);
+  outline-offset: 0;
+  background-color: #FAFBFD;
+}
+
+.teamdocs-title-input:disabled {
+  cursor: default;
+}
+
+.teamdocs-title-input::placeholder {
+  color: #9AA3B2;
+  font-weight: 400;
+}
+
+.teamdocs-prose {
+  font-family: var(--font-doc);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 68ch;
+  min-height: 360px;
+}
+
+.teamdocs-prose:focus {
+  outline: none;
+}
+
+.teamdocs-prose > :first-child {
+  margin-top: 0;
+}
+
+.teamdocs-prose p {
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+.teamdocs-prose h1 {
+  font-family: var(--font-doc);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.teamdocs-prose h2 {
+  font-family: var(--font-doc);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-top: 1.4em;
+  margin-bottom: 0.45em;
+}
+
+.teamdocs-prose h3 {
+  font-family: var(--font-doc);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-top: 1.25em;
+  margin-bottom: 0.4em;
+}
+
+.teamdocs-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-top: 0.25em;
+  margin-bottom: 1em;
+}
+
+.teamdocs-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-top: 0.25em;
+  margin-bottom: 1em;
+}
+
+.teamdocs-prose li {
+  margin-bottom: 0.35em;
+}
+
+.teamdocs-prose li p {
+  margin-bottom: 0.2em;
+}
+
+.teamdocs-prose blockquote {
+  border-left: 2px solid var(--line);
+  padding-left: 1rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin: 1em 0;
+}
+
+.teamdocs-prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.5em 0;
+}
+
+.teamdocs-prose strong {
+  font-weight: 600;
+}
+
+.teamdocs-prose u {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.teamdocs-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #9AA3B2;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Action-only motion */
+@keyframes td-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes td-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes td-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes td-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.td-backdrop-enter {
+  animation: td-backdrop-in 140ms ease-out forwards;
+}
+
+.td-modal-enter {
+  animation: td-modal-in 140ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.td-toast-enter {
+  animation: td-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.td-menu-enter {
+  animation: td-menu-in 120ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-backdrop-enter,
+  .td-modal-enter,
+  .td-toast-enter,
+  .td-menu-enter {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
