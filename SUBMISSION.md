@@ -3,15 +3,15 @@
 ## What is included
 
 - The app: Next.js (App Router, TypeScript strict), Prisma 6 schema and seed, API routes, and the editor UI. Source is in `src/`, `prisma/`.
-- `tests/`: 47 Vitest tests in 5 files.
+- `tests/`: 55 Vitest tests in 6 files.
 - `samples/`: `sample.md`, `sample.txt`, `sample.docx` for trying the import.
 - Docs: `README.md`, `ARCHITECTURE.md`, `AI_WORKFLOW.md`, `AI_LOG.md`, plus the specs I wrote first (`SPEC.md`, `DESIGN.md`).
 
 ## Links
 
 - Live app: https://teamdocs-taupe.vercel.app
-- Repository: public on GitHub. TODO: paste the URL.
-- Drive folder: TODO
+- Repository: https://github.com/ahmarbehroz30/teamdocs (public)
+- Drive folder: https://drive.google.com/drive/folders/1pIXa8hxlKFuHLMVYzw75cHFvuetoL0Ej?usp=sharing
 - Walkthrough video: TODO
 
 ## Test accounts
@@ -40,8 +40,7 @@ The README has a two-minute path through the sharing flow.
 - Saves are last-write-wins. No merge, no real-time sync.
 - Auth is mocked (cookie with a user id).
 - Sharing only reaches the three seeded users.
-- I have not clicked through the Share and Import modals in a browser, including drag-and-drop. API behavior was checked with curl against the real database.
-- The final polish pass (bottom-center toast, 768px toolbar wrapping, focus rings) was checked in code and by build, not by eye.
+- Checked in a browser on the deployed site: the Share modal, the Export menu, and the Import dialog with a dropped `.png` (rejected) and `.md` (imported). Not checked by eye: Save as PDF output, the selection bubble menu, the view-only banner, and a `.docx` import through the dialog (tested over curl only).
 
 ## What is next
 

@@ -1,11 +1,11 @@
 # AI workflow
 
-This is written from `AI_LOG.md`, which I kept as I went. Anything I could not back with a log entry is marked TODO.
+This is written from `AI_LOG.md`, which I kept as I went.
 
 ## Tools I used
 
 - **Claude (chat):** turned the brief into a scoped plan, `DESIGN.md` and `SPEC.md`. I reviewed and adjusted the scope.
-- **Google AI Studio:** the UI prototype with mocked data. TODO: the log has no entry on what I changed in the prototype output.
+- **Google AI Studio:** the UI prototype with mocked data. I clicked through it in the browser (logging in as each seeded user, creating, sharing and importing) before porting it. I did not edit its code by hand.
 - **Antigravity:** Stage A. It scaffolded the Next.js app, schema, auth, API routes and ported the prototype components. It also handled the first deploy fixes.
 - **Claude Code:** Stage B (sharing routes, import, tests) and the final polish and docs pass.
 
@@ -14,7 +14,6 @@ This is written from `AI_LOG.md`, which I kept as I went. Anything I could not b
 - Stage A produced a working app skeleton (Next.js 16, Prisma schema, seed, auth, document API, all UI screens, autosave) in one pass.
 - Stage B produced the share routes, `lib/shares.ts`, `lib/import.ts`, the import route, the modal wiring and 5 test files with 47 tests.
 - Stage B also did the repetitive live checking against the real database with curl, which would have been tedious by hand.
-- TODO: I have no timing numbers in the log, so I can't say how many hours this saved.
 
 ## What I changed, rejected or caught
 
@@ -34,7 +33,7 @@ This is written from `AI_LOG.md`, which I kept as I went. Anything I could not b
 ## How I verified
 
 - **Static checks:** typecheck, lint and `next build` after each stage.
-- **47 Vitest tests** (5 files): permission rules, `getAccess` with mocked Prisma, zod schemas, sanitizer, import.
+- **55 Vitest tests** (6 files): permission rules, `getAccess` with mocked Prisma, zod schemas, sanitizer, import, Markdown export.
 - **Mutation check:** I made `canEdit` return true for VIEWER in `permission-rules.ts`. The VIEWER test failed, then I reverted with `git checkout`.
 - **curl against the real database (Stage B):** 401 without a cookie; teammate gets 403 on the shares routes and the document; a View-only share gets 403 on PATCH; re-sharing as Can edit upserts the role and PATCH returns 200 while DELETE stays 403; removing the share gives 403 again; unknown email 404, self-share 400, bad email or role 400. Import: sample `.md`, `.txt`, `.docx` return 200 with `{ id }`; `.png`, a 2.2 MB `.txt` and an empty file return 400; a corrupt `.docx` returns 422. Markdown containing `<script>` and `onerror` was saved as clean `<h1>` and `<p>`. I deleted the test documents afterwards.
 - **Vercel runtime logs:** how I found the sanitize-html crash.
@@ -42,6 +41,5 @@ This is written from `AI_LOG.md`, which I kept as I went. Anything I could not b
 
 ## Not verified
 
-- The Share and Import modals in a real browser, including drag-and-drop (Stage B log).
-- TODO: the log has no entry for a browser check of the polish pass (toast position, 768px toolbar wrapping, focus rings). I changed the code but did not click through it.
-- TODO: nothing in the log records whether the AI Studio prototype was reviewed screen by screen.
+- **Checked on the deployed site afterwards, with Claude driving a browser:** login, the dashboard, the editor and saving, the Share modal (email field, role picker, collaborator list), the Export menu, dropping a `.png` on the Import dialog (rejected with the unsupported-type message, nothing created) and dropping a `.md` (a new document with the heading, bold text, bullets and numbered list). I also ran the share, permission, export and import API checks against the live deployment as Ahmar, Reviewer and Teammate, and deleted the test documents.
+- **Not checked by eye:** the print and Save-as-PDF output, the selection bubble menu, the view-only banner, importing a `.docx` through the dialog (the `.docx` path was only tested over curl), and the layout at exactly 768px.

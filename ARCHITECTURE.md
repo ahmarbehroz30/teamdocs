@@ -64,6 +64,6 @@ The assignment is about documents and sharing, not identity. Real auth (OAuth or
 
 1. A version check on save (send `updatedAt`, return 409 on mismatch) so a stale tab can't silently overwrite someone else's work. This is the cheapest fix for last-write-wins.
 2. Real auth, probably Supabase Auth, replacing the cookie.
-3. Component tests and one browser test for the share flow. Today the 47 Vitest tests cover rules, schemas, sanitizer, import and `getAccess`, but not the UI.
+3. Component tests and one browser test for the share flow. Today the 55 Vitest tests cover rules, schemas, sanitizer, import and `getAccess`, but not the UI.
 4. Export to `.md` or `.docx`.
 5. A share dialog that can invite an email that has no account yet.
