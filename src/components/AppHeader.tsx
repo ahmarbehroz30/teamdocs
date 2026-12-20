@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import type { User } from '@/lib/types';
 import { TopBar } from './TopBar';
 import { useToast } from './ToastProvider';
@@ -11,7 +10,6 @@ export interface AppHeaderProps {
 }
 
 export function AppHeader({ currentUser, users }: AppHeaderProps) {
-  const router = useRouter();
   const { notify } = useToast();
 
   const handleSwitchUser = async (userId: string) => {
@@ -32,10 +30,9 @@ export function AppHeader({ currentUser, users }: AppHeaderProps) {
         return;
       }
 
-      if (payload.user) {
-        notify(`Switched account to ${payload.user.name}.`, 'default');
-      }
-      router.refresh();
+      // Full reload onto the dashboard: the editor keeps the previous user's
+      // document in client state, and the new user may not have access to it.
+      window.location.assign('/');
     } catch {
       notify('Could not switch accounts. Please try again.', 'danger');
     }
@@ -48,8 +45,7 @@ export function AppHeader({ currentUser, users }: AppHeaderProps) {
         notify('Could not sign out. Please try again.', 'danger');
         return;
       }
-      router.push('/login');
-      router.refresh();
+      window.location.assign('/login');
     } catch {
       notify('Could not sign out. Please try again.', 'danger');
     }
