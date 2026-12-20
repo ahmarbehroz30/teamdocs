@@ -67,9 +67,23 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
     }
   };
 
-  const handleImport = async () => {
-    // Wired in Stage B alongside POST /api/documents/import and lib/import.ts.
-    throw new Error('File import will be connected in the next stage.');
+  const handleImport = async (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    let response: Response;
+    try {
+      response = await fetch('/api/documents/import', { method: 'POST', body: formData });
+    } catch {
+      throw new Error('Could not upload the file. Check your connection and try again.');
+    }
+
+    const payload = (await response.json().catch(() => ({}))) as { id?: string; error?: string };
+    if (!response.ok || !payload.id) {
+      throw new Error(payload.error ?? 'Could not import this file. Please try again.');
+    }
+
+    router.push(`/docs/${encodeURIComponent(payload.id)}`);
   };
 
   const handleConfirmDelete = async () => {

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import type { Editor as TiptapEditor } from '@tiptap/react';
 import { ArrowLeft, Check, Loader2, RotateCw, Share2 } from 'lucide-react';
 import { canEdit as canEditAccess, canShare as canShareAccess } from '@/lib/permission-rules';
-import type { Doc, DocDetail, SaveStatus, User } from '@/lib/types';
+import type { Doc, DocDetail, SaveStatus, Share, ShareRole, User } from '@/lib/types';
 import { MAX_TITLE_LENGTH, normalizeTitle } from '@/lib/utils';
 import { Badge } from './Badge';
 import { Button } from './Button';
@@ -17,11 +17,12 @@ import { useToast } from './ToastProvider';
 export interface DocEditorClientProps {
   initialDetail: DocDetail;
   currentUser: User;
+  users: User[];
 }
 
 const AUTOSAVE_DELAY_MS = 1000;
 
-export function DocEditorClient({ initialDetail, currentUser }: DocEditorClientProps) {
+export function DocEditorClient({ initialDetail, currentUser, users }: DocEditorClientProps) {
   const router = useRouter();
   const { notify } = useToast();
 
@@ -267,17 +268,47 @@ export function DocEditorClient({ initialDetail, currentUser }: DocEditorClientP
     router.refresh();
   };
 
-  const handleAddShare = async () => {
-    // Wired in Stage B alongside /api/documents/[id]/shares.
-    throw new Error('Sharing will be connected in the next stage.');
+  const callShareApi = async (path: string, init?: RequestInit): Promise<{ share?: Share }> => {
+    const response = await fetch(`/api/documents/${encodeURIComponent(detail.doc.id)}/shares${path}`, {
+      ...init,
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const payload = (await response.json().catch(() => ({}))) as { share?: Share; error?: string };
+    if (!response.ok) {
+      throw new Error(payload.error ?? 'Something went wrong. Please try again.');
+    }
+    router.refresh();
+    return payload;
   };
 
-  const handleUpdateShare = async () => {
-    throw new Error('Sharing will be connected in the next stage.');
+  const upsertShareLocally = (share: Share) => {
+    setDetail((prev) => ({
+      ...prev,
+      shares: prev.shares.some((item) => item.userId === share.userId)
+        ? prev.shares.map((item) => (item.userId === share.userId ? share : item))
+        : [...prev.shares, share],
+    }));
   };
 
-  const handleRemoveShare = async () => {
-    throw new Error('Sharing will be connected in the next stage.');
+  const handleAddShare = async (email: string, role: ShareRole) => {
+    const { share } = await callShareApi('', {
+      method: 'POST',
+      body: JSON.stringify({ email, role }),
+    });
+    if (share) upsertShareLocally(share);
+  };
+
+  const handleUpdateShare = async (userId: string, role: ShareRole) => {
+    const { share } = await callShareApi(`/${encodeURIComponent(userId)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+    });
+    if (share) upsertShareLocally(share);
+  };
+
+  const handleRemoveShare = async (userId: string) => {
+    await callShareApi(`/${encodeURIComponent(userId)}`, { method: 'DELETE' });
+    setDetail((prev) => ({ ...prev, shares: prev.shares.filter((item) => item.userId !== userId) }));
   };
 
   const accessSummary =
@@ -427,6 +458,7 @@ export function DocEditorClient({ initialDetail, currentUser }: DocEditorClientP
           onClose={() => setShareOpen(false)}
           docTitle={title}
           owner={detail.owner}
+          suggestions={users.filter((user) => user.id !== detail.owner.id)}
           shares={detail.shares}
           onAddShare={handleAddShare}
           onUpdateShare={handleUpdateShare}

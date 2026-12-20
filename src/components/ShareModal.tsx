@@ -13,6 +13,7 @@ export interface ShareModalProps {
   onClose: () => void;
   docTitle: string;
   owner: User;
+  suggestions: User[];
   shares: Share[];
   onAddShare: (email: string, role: ShareRole) => Promise<void>;
   onUpdateShare: (userId: string, role: ShareRole) => Promise<void>;
@@ -28,6 +29,7 @@ function ShareModalBody({
   onClose,
   docTitle,
   owner,
+  suggestions,
   shares,
   onAddShare,
   onUpdateShare,
@@ -36,12 +38,14 @@ function ShareModalBody({
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<ShareRole>('EDITOR');
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
+    setSuccess(null);
 
     const trimmed = email.trim();
     if (!trimmed) {
@@ -53,6 +57,7 @@ function ShareModalBody({
     try {
       await onAddShare(trimmed, role);
       setEmail('');
+      setSuccess(`Shared with ${trimmed} (${role === 'EDITOR' ? 'can edit' : 'view only'}).`);
     } catch (err) {
       const message =
         err instanceof Error ? err.message : 'Could not share this document. Please try again.';
@@ -64,9 +69,11 @@ function ShareModalBody({
 
   const handleRoleChange = async (userId: string, nextRole: ShareRole) => {
     setError(null);
+    setSuccess(null);
     setBusyUserId(userId);
     try {
       await onUpdateShare(userId, nextRole);
+      setSuccess('Access updated.');
     } catch (err) {
       const message =
         err instanceof Error ? err.message : 'Could not update permissions. Please try again.';
@@ -78,9 +85,11 @@ function ShareModalBody({
 
   const handleRemove = async (userId: string) => {
     setError(null);
+    setSuccess(null);
     setBusyUserId(userId);
     try {
       await onRemoveShare(userId);
+      setSuccess('Access removed.');
     } catch (err) {
       const message =
         err instanceof Error ? err.message : 'Could not remove access. Please try again.';
@@ -111,14 +120,23 @@ function ShareModalBody({
               onChange={(event) => {
                 setEmail(event.target.value);
                 if (error) setError(null);
+                if (success) setSuccess(null);
               }}
               placeholder="teammate@ajaia.local"
               autoComplete="off"
+              list="share-email-suggestions"
               className={[
                 'w-full h-9 px-3 rounded-[6px] border text-sm text-ink placeholder:text-[#8E98A8] bg-surface transition-colors',
                 error ? 'border-danger' : 'border-line hover:border-[#CDD4DF]',
               ].join(' ')}
             />
+            <datalist id="share-email-suggestions">
+              {suggestions.map((user) => (
+                <option key={user.id} value={user.email}>
+                  {user.name}
+                </option>
+              ))}
+            </datalist>
           </div>
 
           <div className="flex gap-2 shrink-0">
@@ -140,6 +158,15 @@ function ShareModalBody({
             </Button>
           </div>
         </div>
+
+        {success && !error && (
+          <p
+            role="status"
+            className="rounded-[6px] bg-success-soft text-success px-3 py-2 text-[13px] leading-5"
+          >
+            {success}
+          </p>
+        )}
 
         {error && (
           <p

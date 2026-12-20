@@ -1,7 +1,6 @@
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024; // 2 MB
 export const SUPPORTED_IMPORT_EXTENSIONS = ['.txt', '.md', '.docx'] as const;
-export const UNSUPPORTED_FILE_MESSAGE =
-  "That file type isn't supported. Upload a .txt, .md or .docx file under 2 MB.";
+export const UNSUPPORTED_FILE_MESSAGE = 'Unsupported file type. Please upload .txt, .md or .docx.';
 export const DEFAULT_DOCUMENT_TITLE = 'Untitled document';
 export const MAX_TITLE_LENGTH = 120;
 

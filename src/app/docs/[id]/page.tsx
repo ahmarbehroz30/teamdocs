@@ -34,6 +34,7 @@ export default async function DocumentPage({ params }: DocPageProps) {
           key={`${result.data.doc.id}:${user.id}`}
           initialDetail={result.data}
           currentUser={user}
+          users={users}
         />
       )}
     </div>
