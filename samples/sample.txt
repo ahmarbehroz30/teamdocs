@@ -1,0 +1,8 @@
+Weekly sync notes
+
+We reviewed the onboarding numbers and agreed the first-run flow is too long. Most people drop off before creating their first document.
+
+Action items: simplify the checklist, remove the optional profile step, and test the shorter flow with three pilot teams.
+Owner: Reviewer. Due: end of next week.
+
+Next meeting is Thursday. Bring any feedback from the pilot teams.
