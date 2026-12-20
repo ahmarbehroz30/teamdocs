@@ -22,6 +22,7 @@ export interface DocEditorClientProps {
 }
 
 const AUTOSAVE_DELAY_MS = 1000;
+const BACK_SAVE_WAIT_MS = 4000;
 
 export function DocEditorClient({ initialDetail, currentUser, users }: DocEditorClientProps) {
   const router = useRouter();
@@ -32,6 +33,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('saved');
   const [shareOpen, setShareOpen] = useState(false);
   const [wordCount, setWordCount] = useState(0);
+  const [leaving, setLeaving] = useState(false);
   const [toolbarState, setToolbarState] = useState<ToolbarState>(EMPTY_TOOLBAR_STATE);
 
   const editorRef = useRef<TiptapEditor | null>(null);
@@ -46,6 +48,8 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
   const savingRef = useRef(false);
   const queuedSaveRef = useRef(false);
   const isDirtyRef = useRef(false);
+  const saveFailedRef = useRef(false);
+  const leavingRef = useRef(false);
 
   const canEdit = canEditAccess(detail.access);
   const isOwner = canShareAccess(detail.access);
@@ -113,6 +117,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
 
         forceSave = false;
         savingRef.current = true;
+        saveFailedRef.current = false;
         setSaveStatus('saving');
 
         try {
@@ -164,6 +169,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
           }
           showToast = false;
         } catch (err) {
+          saveFailedRef.current = true;
           syncDirtyFlag();
           setSaveStatus('error');
           notify(
@@ -256,19 +262,41 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
     [scheduleAutosave]
   );
 
+  // Keep the old object when nothing changed, otherwise every editor transaction
+  // re-renders this component and the loop never settles.
+  const handleToolbarStateChange = useCallback((next: ToolbarState) => {
+    setToolbarState((prev) =>
+      (Object.keys(next) as (keyof ToolbarState)[]).every((key) => prev[key] === next[key])
+        ? prev
+        : next
+    );
+  }, []);
+
   const handleEditorReady = useCallback((editor: TiptapEditor | null) => {
     editorRef.current = editor;
   }, []);
 
   const handleBack = async () => {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    setLeaving(true);
+
     if (canEditRef.current) {
+      saveFailedRef.current = false;
       syncDirtyFlag();
-      if (isDirtyRef.current) {
-        await performSave();
+      if (isDirtyRef.current && !savingRef.current) void performSave();
+      const deadline = Date.now() + BACK_SAVE_WAIT_MS;
+      while (savingRef.current && Date.now() < deadline) {
+        await new Promise((resolve) => window.setTimeout(resolve, 50));
+      }
+      if (saveFailedRef.current) {
+        // performSave already showed the error toast; stay so nothing is lost.
+        leavingRef.current = false;
+        setLeaving(false);
+        return;
       }
     }
     router.push('/');
-    router.refresh();
   };
 
   const callShareApi = async (path: string, init?: RequestInit): Promise<{ share?: Share }> => {
@@ -280,7 +308,6 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
     if (!response.ok) {
       throw new Error(payload.error ?? 'Something went wrong. Please try again.');
     }
-    router.refresh();
     return payload;
   };
 
@@ -332,10 +359,15 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
             variant="ghost"
             size="icon"
             onClick={() => void handleBack()}
+            disabled={leaving}
             aria-label="Back to documents"
             title="Back to documents"
           >
-            <ArrowLeft className="h-4 w-4 text-ink" strokeWidth={1.9} />
+            {leaving ? (
+              <Loader2 className="h-4 w-4 animate-spin text-ink" aria-hidden="true" />
+            ) : (
+              <ArrowLeft className="h-4 w-4 text-ink" strokeWidth={1.9} />
+            )}
           </Button>
 
           <span className="h-5 w-px bg-line shrink-0 hidden sm:inline-block" aria-hidden="true" />
@@ -473,7 +505,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
             initialContent={detail.doc.content}
             editable={canEdit}
             onUpdate={handleEditorUpdate}
-            onToolbarStateChange={setToolbarState}
+            onToolbarStateChange={handleToolbarStateChange}
             onEditorReady={handleEditorReady}
             onWordCountChange={setWordCount}
           />

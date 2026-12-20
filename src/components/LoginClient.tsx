@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
 import type { User } from '@/lib/types';
 import { Avatar } from './Avatar';
@@ -12,7 +11,6 @@ export interface LoginClientProps {
 }
 
 export function LoginClient({ users }: LoginClientProps) {
-  const router = useRouter();
   const [signingInId, setSigningInId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,8 +34,7 @@ export function LoginClient({ users }: LoginClientProps) {
         return;
       }
 
-      router.push('/');
-      router.refresh();
+      window.location.assign('/');
     } catch {
       setError('Could not sign in. Check your connection and try again.');
       setSigningInId(null);

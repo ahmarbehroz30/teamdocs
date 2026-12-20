@@ -20,7 +20,14 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
   const { notify } = useToast();
 
   const [owned, setOwned] = useState<DocSummary[]>(initialData.owned);
-  const [shared] = useState<DocSummary[]>(initialData.shared);
+  const [shared, setShared] = useState<DocSummary[]>(initialData.shared);
+  const [syncedData, setSyncedData] = useState(initialData);
+  if (syncedData !== initialData) {
+    // Server sent fresh lists: replace local copies so they cannot go stale.
+    setSyncedData(initialData);
+    setOwned(initialData.owned);
+    setShared(initialData.shared);
+  }
   const [query, setQuery] = useState('');
   const [creating, setCreating] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
@@ -106,7 +113,6 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
       setOwned((prev) => prev.filter((doc) => doc.id !== pendingDelete.id));
       notify(`Deleted “${deletedTitle}”.`, 'default');
       setPendingDelete(null);
-      router.refresh();
     } catch {
       notify('Could not delete this document. Check your connection and try again.', 'danger');
     } finally {
