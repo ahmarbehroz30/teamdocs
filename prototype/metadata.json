@@ -1,6 +1,0 @@
-{
-  "name": "TeamDocs",
-  "description": "A calm, lightweight collaborative document editor prototype with role-based sharing and file import.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
