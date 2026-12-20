@@ -299,3 +299,62 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Print view (/docs/[id]/print): paper-like on screen, bare page when printed */
+.print-sheet {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-sheet);
+}
+
+.print-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+
+@page {
+  size: A4;
+  margin: 20mm 18mm;
+}
+
+@media print {
+  html,
+  body,
+  .print-root {
+    background: #fff !important;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .print-sheet .teamdocs-prose {
+    max-width: none;
+    min-height: 0;
+    font-size: 11.5pt;
+  }
+
+  .print-sheet h1,
+  .print-sheet h2,
+  .print-sheet h3 {
+    break-after: avoid;
+  }
+
+  .print-sheet li,
+  .print-sheet blockquote {
+    break-inside: avoid;
+  }
+}

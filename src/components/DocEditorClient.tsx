@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Editor as TiptapEditor } from '@tiptap/react';
-import { ArrowLeft, Check, Loader2, RotateCw, Share2 } from 'lucide-react';
+import { ArrowLeft, Check, Eye, Loader2, RotateCw, Share2 } from 'lucide-react';
 import { canEdit as canEditAccess, canShare as canShareAccess } from '@/lib/permission-rules';
 import type { Doc, DocDetail, SaveStatus, Share, ShareRole, User } from '@/lib/types';
 import { MAX_TITLE_LENGTH, normalizeTitle } from '@/lib/utils';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Editor, EMPTY_TOOLBAR_STATE } from './Editor';
+import { ExportMenu } from './ExportMenu';
 import { ShareModal } from './ShareModal';
 import { Toolbar, type ToolbarState } from './Toolbar';
 import { useToast } from './ToastProvider';
@@ -30,6 +31,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
   const [title, setTitle] = useState<string>(initialDetail.doc.title);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('saved');
   const [shareOpen, setShareOpen] = useState(false);
+  const [wordCount, setWordCount] = useState(0);
   const [toolbarState, setToolbarState] = useState<ToolbarState>(EMPTY_TOOLBAR_STATE);
 
   const editorRef = useRef<TiptapEditor | null>(null);
@@ -180,6 +182,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
   const scheduleAutosave = useCallback(() => {
     if (!canEditRef.current) return;
     syncDirtyFlag();
+    if (isDirtyRef.current && !savingRef.current) setSaveStatus('unsaved');
     clearAutosaveTimer();
     autosaveTimerRef.current = window.setTimeout(() => {
       void performSave();
@@ -323,7 +326,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
   return (
     <div className="min-h-[calc(100vh-56px)] flex flex-col">
       {/* Document sub-header */}
-      <div className="sticky top-14 z-20 h-14 bg-surface border-b border-line px-3 sm:px-6 flex items-center justify-between gap-3">
+      <div className="sticky top-14 z-30 h-14 bg-surface border-b border-line px-3 sm:px-6 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <Button
             variant="ghost"
@@ -353,6 +356,15 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
                 <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                 <span>Saving…</span>
               </span>
+            ) : saveStatus === 'unsaved' ? (
+              <span
+                role="status"
+                aria-live="polite"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-warn bg-warn-soft px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden="true" />
+                <span>Unsaved changes</span>
+              </span>
             ) : saveStatus === 'error' ? (
               <button
                 type="button"
@@ -376,6 +388,7 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          <ExportMenu docId={docId} />
           {canEdit && (
             <Button
               variant="secondary"
@@ -395,6 +408,20 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
           )}
         </div>
       </div>
+
+      {detail.access === 'VIEWER' && (
+        <div
+          role="note"
+          className="bg-warn-soft border-b border-[#EBD7B5] px-3 sm:px-6 py-2.5"
+        >
+          <p className="mx-auto max-w-[816px] flex items-center gap-2 text-[13px] text-warn font-medium">
+            <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              You can read this document but not change it. Ask {detail.owner.name} for edit access.
+            </span>
+          </p>
+        </div>
+      )}
 
       {/* Formatting toolbar (editors & owners only) */}
       {canEdit && (
@@ -448,8 +475,15 @@ export function DocEditorClient({ initialDetail, currentUser, users }: DocEditor
             onUpdate={handleEditorUpdate}
             onToolbarStateChange={setToolbarState}
             onEditorReady={handleEditorReady}
+            onWordCountChange={setWordCount}
           />
         </article>
+        <p
+          className="mx-auto mt-3 w-full max-w-[816px] text-right text-xs text-ink-muted tabular-nums"
+          aria-live="off"
+        >
+          {wordCount.toLocaleString('en-US')} {wordCount === 1 ? 'word' : 'words'}
+        </p>
       </main>
 
       {isOwner && (

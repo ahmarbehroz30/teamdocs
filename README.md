@@ -31,6 +31,8 @@ Ahmar owns two seeded sample documents. One of them is already shared with Revie
 - Sharing by email with two roles, Can edit and View only. The owner can change a role or remove access.
 - Dashboard with "My documents" and "Shared with me", client-side title search, "Shared with N" on owned rows, and owner name plus role badge on shared rows.
 - File import into a new document.
+- Export from the editor header (anyone who can view): **Download as Markdown** gives a `.md` file named after the title (`GET /api/documents/[id]/export?format=md`, converted with turndown, access-checked server-side). **Download as PDF** opens a print view (`/docs/[id]/print`, no app chrome, serif styling, A4 margins) in a new tab and opens the browser print dialog; choose "Save as PDF" there. There is no server-side PDF rendering, by design, to avoid heavy dependencies.
+- Editor extras: shortcut hints in toolbar tooltips, a selection bubble menu (bold, italic, underline), a live word count, an "Unsaved changes" chip, and a banner on view-only documents.
 
 ## Supported uploads
 

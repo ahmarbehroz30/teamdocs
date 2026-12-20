@@ -29,6 +29,7 @@ The README has a two-minute path through the sharing flow.
 - Create, rename, edit, delete documents. Changes persist after refresh.
 - Bold, italic, underline, H1/H2, bullet and numbered lists, undo and redo.
 - Autosave, manual save, Ctrl/Cmd+S, save status, unsaved-changes warning.
+- Export to Markdown (file download) and to PDF (print view, user picks "Save as PDF" in the browser print dialog; not a server-generated PDF). Both are access-checked on the server.
 - Import of `.txt`, `.md`, `.docx` up to 2 MB. Unsupported, empty, oversize and corrupt files show a message.
 - Sharing by email as Can edit or View only, with role change and removal. Reviewer sees shared documents under "Shared with me" with the right behavior.
 - Server-side access checks: a user with no share gets 403 from the API and the no-access page.

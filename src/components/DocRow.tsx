@@ -19,7 +19,7 @@ export function DocRow({ doc, section, href, onDelete }: DocRowProps) {
   const shareLabel = doc.shareCount === 0 ? null : `Shared with ${doc.shareCount}`;
 
   return (
-    <div className="group relative flex items-center gap-3 hover:bg-[#F6F8FB] transition-colors duration-150">
+    <div className="group relative flex items-center gap-3 hover:bg-[#F6F8FB] focus-within:bg-[#F6F8FB] transition-colors duration-150 before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-accent before:opacity-0 hover:before:opacity-100 focus-within:before:opacity-100 before:transition-opacity">
       <Link
         href={href}
         className="flex flex-1 min-w-0 items-center justify-between gap-4 px-4 py-3.5 text-left focus-visible:outline-offset-[-2px]"
@@ -31,11 +31,11 @@ export function DocRow({ doc, section, href, onDelete }: DocRowProps) {
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] font-semibold text-ink truncate leading-5">
+            <p className="text-[14px] font-semibold text-ink truncate leading-5 group-hover:text-accent transition-colors">
               {displayTitle}
             </p>
             <p className="text-[13px] text-ink-muted truncate leading-5 mt-0.5">
-              {doc.preview}
+              {doc.preview || 'No content yet'}
             </p>
           </div>
         </div>

@@ -132,3 +132,8 @@ export function validateImportFile(file: { name: string; size: number }): FileVa
     extension: ext as (typeof SUPPORTED_IMPORT_EXTENSIONS)[number],
   };
 }
+
+export function countWords(text: string): number {
+  const trimmed = text.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}

@@ -147,7 +147,7 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by title"
-          className="w-full h-9 pl-9 pr-8 rounded-[6px] border border-line bg-surface text-sm text-ink placeholder:text-[#8E98A8] hover:border-[#CDD4DF] transition-colors"
+          className="w-full h-10 pl-9 pr-8 rounded-[6px] border border-line bg-surface text-sm text-ink placeholder:text-[#8E98A8] hover:border-[#CDD4DF] focus-visible:border-accent transition-colors"
         />
         {query && (
           <button

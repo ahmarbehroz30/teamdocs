@@ -110,7 +110,7 @@ export function Toolbar({
           active={state.paragraph}
           aria-pressed={state.paragraph}
           aria-label="Paragraph"
-          title="Paragraph"
+          title="Paragraph (Ctrl+Alt+0)"
           onMouseDown={(e) => e.preventDefault()}
           onClick={onSetParagraph}
         >
@@ -122,7 +122,7 @@ export function Toolbar({
           active={state.h1}
           aria-pressed={state.h1}
           aria-label="Heading 1"
-          title="Heading 1"
+          title="Heading 1 (Ctrl+Alt+1)"
           onMouseDown={(e) => e.preventDefault()}
           onClick={onToggleH1}
         >
@@ -134,7 +134,7 @@ export function Toolbar({
           active={state.h2}
           aria-pressed={state.h2}
           aria-label="Heading 2"
-          title="Heading 2"
+          title="Heading 2 (Ctrl+Alt+2)"
           onMouseDown={(e) => e.preventDefault()}
           onClick={onToggleH2}
         >
@@ -149,7 +149,7 @@ export function Toolbar({
           active={state.bulletList}
           aria-pressed={state.bulletList}
           aria-label="Bullet list"
-          title="Bullet list"
+          title="Bullet list (Ctrl+Shift+8)"
           onMouseDown={(e) => e.preventDefault()}
           onClick={onToggleBulletList}
         >
@@ -161,7 +161,7 @@ export function Toolbar({
           active={state.orderedList}
           aria-pressed={state.orderedList}
           aria-label="Numbered list"
-          title="Numbered list"
+          title="Numbered list (Ctrl+Shift+7)"
           onMouseDown={(e) => e.preventDefault()}
           onClick={onToggleOrderedList}
         >
@@ -186,7 +186,7 @@ export function Toolbar({
           size="icon"
           disabled={!state.canRedo}
           aria-label="Redo"
-          title="Redo (Ctrl+Shift+Z)"
+          title="Redo (Ctrl+Shift+Z or Ctrl+Y)"
           onMouseDown={(e) => e.preventDefault()}
           onClick={onRedo}
         >

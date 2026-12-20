@@ -53,7 +53,7 @@ export interface DocumentListResult {
   shared: DocSummary[];
 }
 
-export type SaveStatus = 'saved' | 'saving' | 'error' | 'idle';
+export type SaveStatus = 'saved' | 'saving' | 'unsaved' | 'error';
 
 export type ToastTone = 'default' | 'success' | 'danger';
 

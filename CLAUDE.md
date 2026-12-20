@@ -34,3 +34,7 @@
   - **Verified:** `npm test` (47 pass), `npm run lint`, `npm run typecheck`, `npm run build`.
   - **Not verified:** the polish changes in a browser (768px, toast, focus rings); modals and drag-and-drop in a browser; the redeploy of this commit (committed, not pushed).
   - **What's next:** push, confirm the Vercel deploy, fill the TODOs in SUBMISSION.md (repo URL, Drive folder, video URL) and AI_WORKFLOW.md.
+- [Stage D] Export and polish. Export menu (Markdown via `/api/documents/[id]/export?format=md`, PDF via `/docs/[id]/print` + browser print dialog), TipTap bubble menu, word count, "Unsaved changes" chip, view-only banner, shortcut hints, dashboard row accent. README and SUBMISSION updated.
+  - **Verified:** `npm test`, lint, typecheck, build; export route and print page checked in Chrome through in-page fetch; Export menu seen open.
+  - **Not verified:** actual print/PDF output, bubble menu, view-only banner, 768/1280 layouts, share modal (unchanged), export as VIEWER or no-access user.
+  - **What's next:** push, confirm the Vercel deploy, fill the SUBMISSION TODOs.
