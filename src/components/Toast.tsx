@@ -15,7 +15,7 @@ export function Toast({ toasts, onDismiss }: ToastProps) {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-[360px] w-[calc(100vw-2.5rem)] pointer-events-none"
+      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 max-w-[360px] w-[calc(100vw-2.5rem)] pointer-events-none"
     >
       {toasts.map((toast) => {
         const isSuccess = toast.tone === 'success';

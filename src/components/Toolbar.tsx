@@ -62,7 +62,7 @@ export function Toolbar({
     <div
       role="toolbar"
       aria-label="Text formatting"
-      className="sticky top-[112px] z-20 bg-surface border-b border-line px-3 sm:px-6 overflow-x-auto"
+      className="sticky top-[112px] z-20 bg-surface border-b border-line px-3 sm:px-6"
     >
       <div className="mx-auto max-w-[816px] px-4 sm:px-[72px] min-h-11 py-1.5 flex items-center gap-0.5 flex-wrap">
         <Button

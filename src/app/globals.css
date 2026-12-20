@@ -107,8 +107,8 @@
 
 .teamdocs-title-input:focus {
   border-color: var(--accent);
-  outline: 2px solid rgba(14, 107, 115, 0.22);
-  outline-offset: 0;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   background-color: #FAFBFD;
 }
 
@@ -252,11 +252,11 @@
 @keyframes td-toast-in {
   from {
     opacity: 0;
-    transform: translateX(12px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 

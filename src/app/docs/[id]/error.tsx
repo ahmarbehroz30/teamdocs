@@ -26,7 +26,7 @@ export default function DocumentError({
           Unable to open document
         </h1>
         <p className="mt-2 text-sm text-ink-muted leading-6">
-          Something went wrong while loading this document. Try again or return to your list.
+          The document did not load. Try again or return to your list.
         </p>
         <div className="mt-6 flex items-center justify-center gap-2.5">
           <Link

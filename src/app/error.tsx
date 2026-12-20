@@ -23,10 +23,10 @@ export default function GlobalError({
           <AlertCircle className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
         </div>
         <h1 className="text-[20px] font-semibold text-ink tracking-[-0.015em]">
-          Something went wrong
+          This page did not load
         </h1>
         <p className="mt-2 text-sm text-ink-muted leading-6">
-          We couldn’t load this page. Try again, or go back to your documents.
+          The page hit an error. Try again, or go back to your documents.
         </p>
         <div className="mt-6 flex items-center justify-center gap-2.5">
           <Link
