@@ -1,8 +1,8 @@
 import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
-  // Keep server-only packages working cleanly in Node runtime route handlers.
-  serverExternalPackages: ['sanitize-html'],
-};
+// sanitize-html pulls in htmlparser2 (ESM-only). Do not list it in
+// serverExternalPackages: externalised, it is loaded with require() on Vercel
+// and crashes with ERR_REQUIRE_ESM. Letting Next bundle it avoids that.
+const nextConfig: NextConfig = {};
 
 export default nextConfig;
